@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#181c24" />
+  <rect x="28" y="28" width="1144" height="574" fill="none" stroke="#c8a464" stroke-width="3" />
+  <text x="80" y="135" fill="#e5c68b" font-family="monospace" font-size="22" letter-spacing="3">
+    INTERACTIVE 3D PORTFOLIO &amp; RESUME
+  </text>
+  <text x="80" y="230" fill="#f8f5ef" font-family="Georgia, serif" font-size="66" font-weight="700">
+    ANIL ATTHULURU RETAIL PARK
+  </text>
+  <text x="80" y="292" fill="#d7d2c8" font-family="sans-serif" font-size="30">
+    Retail Fit-Out Project Engineer · Retail fit-outs delivered on time
+  </text>
+  <line x1="80" y1="348" x2="1120" y2="348" stroke="#c8a464" stroke-opacity="0.45" stroke-width="2" />
+  <text x="80" y="420" fill="#f8f5ef" font-family="monospace" font-size="38" font-weight="700">
+    15 Projects
+  </text>
+  <text x="80" y="458" fill="#b7beca" font-family="sans-serif" font-size="22">
+    7 States · 11 Cities
+  </text>
+  <text x="450" y="420" fill="#f8f5ef" font-family="monospace" font-size="38" font-weight="700">
+    6,000–9,000 sqft
+  </text>
+  <text x="450" y="458" fill="#b7beca" font-family="sans-serif" font-size="22">
+    8 National Retail Brands
+  </text>
+  <text x="860" y="420" fill="#f8f5ef" font-family="monospace" font-size="38" font-weight="700">
+    15 Days Saved
+  </text>
+  <text x="860" y="458" fill="#b7beca" font-family="sans-serif" font-size="22">
+    KFC Slab Waterproofing Recovery
+  </text>
+  <text x="80" y="555" fill="#e5c68b" font-family="monospace" font-size="22">
+    anilatthuluru-pmc.netlify.app · Mumbai / Pan-India
+  </text>
+</svg>

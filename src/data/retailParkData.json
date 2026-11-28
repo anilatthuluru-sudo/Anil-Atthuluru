@@ -1,0 +1,594 @@
+{
+  "mall": {
+    "name": "ANIL ATTHULURU RETAIL PARK",
+    "tagline": "Retail fit-outs delivered on time",
+    "deployUrl": "https://anilatthuluru-pmc.netlify.app/"
+  },
+  "profile": {
+    "fullName": "Anil Atthuluru",
+    "title": "Retail Fit-Out Project Engineer | Projects & Operations",
+    "relocation": "Mumbai / Pan-India",
+    "email": "anilatthuluru@gmail.com",
+    "linkedinUrl": "https://www.linkedin.com/in/anil-atthuluru-pmc",
+    "linkedinDisplay": "linkedin.com/in/anil-atthuluru-pmc",
+    "summary": "Retail Fit-Out Project Engineer with 2 years of hands-on delivery experience across 15 store projects spanning 7 states and 11 cities. Executed fit-outs for nationally recognised brands — Reliance, OWND(ABFRL), Fabletics(RBL), Zudio, Pizza Hut, KFC, and Mr.DIY — managing 6,000–9,000 sqft stores across civil, MEP, joinery, flooring, and VM/signage trades. Proven ability to manage 25–50 on-site workers and subcontractors across 2–3 concurrent projects while maintaining brand standards, budget control, and programme integrity. Track record of recovering delayed programmes — saved 15 days on a KFC opening through on-site waterproofing execution and vendor renegotiation. Skilled in site documentation including DPR, PO tracker, snag lists, and handover packs. Targeting in-house retail projects teams in mass-market fashion and premium/luxury retail.",
+    "headlineMetrics": [
+      {
+        "value": "15 Projects",
+        "label": "7 States · 11 Cities",
+        "sublabel": "Pan-India retail fit-out delivery"
+      },
+      {
+        "value": "6,000–9,000 sqft",
+        "label": "Store Fit-Out Format",
+        "sublabel": "Civil, MEP, Joinery, Flooring & VM"
+      },
+      {
+        "value": "₹30L–₹1Cr",
+        "label": "Project Budgets",
+        "sublabel": "25–50 workers · 2–3 concurrent sites"
+      }
+    ],
+    "states": [
+      "Karnataka",
+      "Chhattisgarh",
+      "Kerala",
+      "Andhra Pradesh",
+      "Punjab",
+      "Odisha",
+      "Maharashtra"
+    ],
+    "cities": [
+      "Bangalore",
+      "Mangalore",
+      "Gulbarga",
+      "Raipur",
+      "Perumbavoor",
+      "Kangarappady",
+      "Aluva",
+      "Kakinada",
+      "Cuttack",
+      "Jalandhar",
+      "Mumbai"
+    ],
+    "trades": [
+      "Civil",
+      "MEP",
+      "Joinery",
+      "Flooring / False Ceiling",
+      "VM / Signage"
+    ],
+    "documents": [
+      "DPR",
+      "PO Tracker",
+      "Snag Lists",
+      "Handover Packs",
+      "Cost Sheets"
+    ],
+    "technicalSkills": [
+      "Retail Fit-Out Programme Management",
+      "Multi-Trade Site Coordination (Civil, MEP, Joinery, Finishes, VM)",
+      "Budget & PO Management",
+      "Site Documentation (DPR, Snag List, Handover Pack)",
+      "AutoCAD (2D Site Layout & Drawing Review)",
+      "Vendor Negotiation & Material Procurement",
+      "Risk Identification & Programme Recovery",
+      "STAAD.Pro / Autodesk Revit (Structural)"
+    ],
+    "software": [
+      "MS Office / Excel",
+      "AutoCAD",
+      "STAAD.Pro",
+      "Revit"
+    ]
+  },
+  "stores": [
+    {
+      "id": "kfc",
+      "zoneId": "store-kfc",
+      "brandName": "KFC",
+      "designCaption": "Inspired by KFC store design",
+      "category": "QSR Flagship Recovery",
+      "isFlagship": true,
+      "wing": "west",
+      "bayIndex": 0,
+      "scope": "End-to-end B2B QSR retail fit-out execution plus emergency multi-layer bitumen slab waterproofing recovery on a 30-year-old mall structure.",
+      "sqft": "[PLACEHOLDER — within 6,000–9,000 sqft portfolio range]",
+      "city": "[PLACEHOLDER — Karnataka / Kerala / Andhra Pradesh]",
+      "budgetRange": "Within approved project budget (portfolio range ₹30L–₹1Cr)",
+      "role": "Single on-site technical authority across civil, MEP, joinery, flooring/tiling/false ceiling, and VM/signage; diagnosed slab leakage, executed waterproofing solution, and renegotiated vendor pricing.",
+      "outcome": "Recovered a business-critical opening at risk of 35-day delay: delivered waterproofing works in 20 days (saving 15 days) and resolved cost escalation within approved budget.",
+      "tradesCoordinated": ["Civil", "MEP", "Joinery", "Flooring / False Ceiling", "VM / Signage"],
+      "documentsDelivered": ["DPR", "PO Tracker", "Snag Lists", "Handover Packs", "Cost Sheets"],
+      "theme": {
+        "primary": "#A61C1C",
+        "surface": "#F3ECE2",
+        "accent": "#231F20",
+        "floorHex": "#D6CEC3",
+        "fixtureStyle": "qsr-kfc"
+      },
+      "media": {
+        "site_photos": [
+          {
+            "id": "kfc-photo-1",
+            "url": "",
+            "caption": "[PLACEHOLDER — Add personal site photo URL and set approved_for_public_use to true once cleared]",
+            "approved_for_public_use": false
+          }
+        ],
+        "drawings": [
+          {
+            "id": "kfc-dwg-1",
+            "url": "",
+            "caption": "[PLACEHOLDER — Add waterproofing detail drawing once cleared for public display]",
+            "approved_for_public_use": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "reliance",
+      "zoneId": "store-reliance",
+      "brandName": "Reliance",
+      "designCaption": "Inspired by Reliance store design",
+      "category": "Large-Format Retail",
+      "isFlagship": false,
+      "wing": "west",
+      "bayIndex": 1,
+      "scope": "End-to-end B2B retail fit-out execution to corporate brand standards across multi-trade site packages.",
+      "sqft": "[PLACEHOLDER — within 6,000–9,000 sqft portfolio range]",
+      "city": "[PLACEHOLDER — Pan-India / South India deployment]",
+      "budgetRange": "[PLACEHOLDER — within ₹30L–₹1Cr portfolio range]",
+      "role": "On-site Project Engineer coordinating 25–50 workers and specialist subcontractors across civil, MEP, joinery, flooring/false ceiling, and VM/signage.",
+      "outcome": "Delivered to corporate brand standards and aggressive launch timelines with full audit-trail handover documentation.",
+      "tradesCoordinated": ["Civil", "MEP", "Joinery", "Flooring / False Ceiling", "VM / Signage"],
+      "documentsDelivered": ["DPR", "PO Tracker", "Snag Lists", "Handover Packs", "Cost Sheets"],
+      "theme": {
+        "primary": "#1D4E89",
+        "surface": "#F5F7FA",
+        "accent": "#C93B2B",
+        "floorHex": "#E3E6EA",
+        "fixtureStyle": "department-reliance"
+      },
+      "media": {
+        "site_photos": [
+          {
+            "id": "reliance-photo-1",
+            "url": "",
+            "caption": "[PLACEHOLDER — Personal site photo slot]",
+            "approved_for_public_use": false
+          }
+        ],
+        "drawings": [
+          {
+            "id": "reliance-dwg-1",
+            "url": "",
+            "caption": "[PLACEHOLDER — Site layout drawing slot]",
+            "approved_for_public_use": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "pizzahut",
+      "zoneId": "store-pizzahut",
+      "brandName": "Pizza Hut",
+      "designCaption": "Inspired by Pizza Hut store design",
+      "category": "QSR Dining Fit-Out",
+      "isFlagship": false,
+      "wing": "west",
+      "bayIndex": 2,
+      "scope": "Turnkey QSR retail fit-out execution covering civil, kitchen/dining MEP coordination, joinery booths, tiling/false ceiling, and brand VM/signage.",
+      "sqft": "[PLACEHOLDER — store area]",
+      "city": "[PLACEHOLDER — Karnataka / Kerala / Andhra Pradesh]",
+      "budgetRange": "[PLACEHOLDER — within ₹30L–₹1Cr portfolio range]",
+      "role": "Project Engineer acting as single on-site technical interface from rough-in through final snag clearance and material procurement.",
+      "outcome": "Delivered compliant QSR fit-out maintaining brand standards, vendor supply chain continuity, and committed handover schedule.",
+      "tradesCoordinated": ["Civil", "MEP", "Joinery", "Flooring / False Ceiling", "VM / Signage"],
+      "documentsDelivered": ["DPR", "PO Tracker", "Snag Lists", "Handover Packs", "Cost Sheets"],
+      "theme": {
+        "primary": "#8F2D24",
+        "surface": "#EFE6DA",
+        "accent": "#3C2A21",
+        "floorHex": "#CFC4B4",
+        "fixtureStyle": "qsr-pizzahut"
+      },
+      "media": {
+        "site_photos": [
+          {
+            "id": "pizzahut-photo-1",
+            "url": "",
+            "caption": "[PLACEHOLDER — Personal site photo slot]",
+            "approved_for_public_use": false
+          }
+        ],
+        "drawings": []
+      }
+    },
+    {
+      "id": "mrdiy",
+      "zoneId": "store-mrdiy",
+      "brandName": "Mr.DIY",
+      "designCaption": "Inspired by Mr.DIY store design",
+      "category": "Value & Home Retail",
+      "isFlagship": false,
+      "wing": "west",
+      "bayIndex": 3,
+      "scope": "High-efficiency retail fit-out execution across civil, lighting/MEP, flooring, false ceiling, high-density fixture coordination, and signage.",
+      "sqft": "[PLACEHOLDER — within 6,000–9,000 sqft portfolio range]",
+      "city": "[PLACEHOLDER — Pan-India deployment]",
+      "budgetRange": "[PLACEHOLDER — within ₹30L–₹1Cr portfolio range]",
+      "role": "Project Engineer directing direct labour and specialist subcontractors, optimising daily trade sequencing and local material procurement.",
+      "outcome": "Achieved brand-standard quality compliance from rough-in to client sign-off with complete snag closure.",
+      "tradesCoordinated": ["Civil", "MEP", "Joinery", "Flooring / False Ceiling", "VM / Signage"],
+      "documentsDelivered": ["DPR", "PO Tracker", "Snag Lists", "Handover Packs", "Cost Sheets"],
+      "theme": {
+        "primary": "#C98A12",
+        "surface": "#FBF8EE",
+        "accent": "#8C211F",
+        "floorHex": "#E7E3D8",
+        "fixtureStyle": "value-mrdiy"
+      },
+      "media": {
+        "site_photos": [
+          {
+            "id": "mrdiy-photo-1",
+            "url": "",
+            "caption": "[PLACEHOLDER — Personal site photo slot]",
+            "approved_for_public_use": false
+          }
+        ],
+        "drawings": []
+      }
+    },
+    {
+      "id": "ownd",
+      "zoneId": "store-ownd",
+      "brandName": "OWND (ABFRL)",
+      "designCaption": "Inspired by OWND (ABFRL) store design",
+      "category": "Contemporary Fashion",
+      "isFlagship": false,
+      "wing": "east",
+      "bayIndex": 0,
+      "scope": "End-to-end fashion retail fit-out from programme planning and resource scheduling through shopfitting, lighting, and client handover.",
+      "sqft": "[PLACEHOLDER — within 6,000–9,000 sqft portfolio range]",
+      "city": "[PLACEHOLDER — Multi-city Pan-India rollout]",
+      "budgetRange": "[PLACEHOLDER — within ₹30L–₹1Cr portfolio range]",
+      "role": "Project Engineer at Sparrow Shopfit acting as primary on-site client interface and coordinating multi-trade packages.",
+      "outcome": "Maintained zero slippage on committed launch dates with brand-standard quality checks and formal handover pack.",
+      "tradesCoordinated": ["Civil", "MEP", "Joinery", "Flooring / False Ceiling", "VM / Signage"],
+      "documentsDelivered": ["DPR", "PO Tracker", "Snag Lists", "Handover Packs", "Cost Sheets"],
+      "theme": {
+        "primary": "#26282C",
+        "surface": "#F2F0EC",
+        "accent": "#B85D2A",
+        "floorHex": "#DCD8D0",
+        "fixtureStyle": "fashion-ownd"
+      },
+      "media": {
+        "site_photos": [
+          {
+            "id": "ownd-photo-1",
+            "url": "",
+            "caption": "[PLACEHOLDER — Personal site photo slot]",
+            "approved_for_public_use": false
+          }
+        ],
+        "drawings": []
+      }
+    },
+    {
+      "id": "zudio",
+      "zoneId": "store-zudio",
+      "brandName": "Zudio",
+      "designCaption": "Inspired by Zudio store design",
+      "category": "Mass-Market Fashion",
+      "isFlagship": false,
+      "wing": "east",
+      "bayIndex": 1,
+      "scope": "High-velocity mass-market fashion store fit-out spanning civil finishes, high-bay MEP lighting, modular apparel joinery, flooring, and VM/signage.",
+      "sqft": "[PLACEHOLDER — within 6,000–9,000 sqft portfolio range]",
+      "city": "[PLACEHOLDER — Multi-city Pan-India rollout]",
+      "budgetRange": "[PLACEHOLDER — within ₹30L–₹1Cr portfolio range]",
+      "role": "Project Engineer overseeing 25–50 on-site workers across concurrent store deployments, daily DPRs, and developer snag closure.",
+      "outcome": "Delivered brand-compliant retail environment protecting committed launch schedule and audit trail.",
+      "tradesCoordinated": ["Civil", "MEP", "Joinery", "Flooring / False Ceiling", "VM / Signage"],
+      "documentsDelivered": ["DPR", "PO Tracker", "Snag Lists", "Handover Packs", "Cost Sheets"],
+      "theme": {
+        "primary": "#18181B",
+        "surface": "#F7F7F5",
+        "accent": "#52525B",
+        "floorHex": "#E5E5E2",
+        "fixtureStyle": "fashion-zudio"
+      },
+      "media": {
+        "site_photos": [
+          {
+            "id": "zudio-photo-1",
+            "url": "",
+            "caption": "[PLACEHOLDER — Personal site photo slot]",
+            "approved_for_public_use": false
+          }
+        ],
+        "drawings": []
+      }
+    },
+    {
+      "id": "vmart",
+      "zoneId": "store-vmart",
+      "brandName": "V-Mart",
+      "designCaption": "Inspired by V-Mart store design",
+      "category": "Family Department Retail",
+      "isFlagship": false,
+      "wing": "east",
+      "bayIndex": 2,
+      "scope": "Multi-zone family apparel and value department store fit-out integrating civil, MEP, shopfitting joinery, flooring/false ceiling, and signage.",
+      "sqft": "[PLACEHOLDER — within 6,000–9,000 sqft portfolio range]",
+      "city": "[PLACEHOLDER — Pan-India deployment]",
+      "budgetRange": "[PLACEHOLDER — within ₹30L–₹1Cr portfolio range]",
+      "role": "Project Engineer at Sparrow Shopfit managing programme sequencing, daily client reporting, and trade package handoffs.",
+      "outcome": "Executed to brand quality benchmarks with complete DPR, PO tracking, snag clearance, and handover documentation.",
+      "tradesCoordinated": ["Civil", "MEP", "Joinery", "Flooring / False Ceiling", "VM / Signage"],
+      "documentsDelivered": ["DPR", "PO Tracker", "Snag Lists", "Handover Packs", "Cost Sheets"],
+      "theme": {
+        "primary": "#B52B27",
+        "surface": "#FAF6F0",
+        "accent": "#1E3A5F",
+        "floorHex": "#E4DDD3",
+        "fixtureStyle": "family-vmart"
+      },
+      "media": {
+        "site_photos": [
+          {
+            "id": "vmart-photo-1",
+            "url": "",
+            "caption": "[PLACEHOLDER — Personal site photo slot]",
+            "approved_for_public_use": false
+          }
+        ],
+        "drawings": []
+      }
+    },
+    {
+      "id": "fabletics",
+      "zoneId": "store-fabletics",
+      "brandName": "Fabletics (RBL)",
+      "designCaption": "Inspired by Fabletics (RBL) store design",
+      "category": "Premium Activewear",
+      "isFlagship": false,
+      "wing": "east",
+      "bayIndex": 3,
+      "scope": "Premium athletic retail fit-out combining architectural joinery, precision lighting/MEP, polished flooring, ceiling integration, and visual merchandising.",
+      "sqft": "[PLACEHOLDER — store area]",
+      "city": "[PLACEHOLDER — Metro / Pan-India deployment]",
+      "budgetRange": "[PLACEHOLDER — within ₹30L–₹1Cr portfolio range]",
+      "role": "Project Engineer enforcing premium brand-standard quality checks, daily programme communication, and subcontractor sequencing.",
+      "outcome": "Delivered to premium retail finish standards with zero launch-date slippage and full handover audit trail.",
+      "tradesCoordinated": ["Civil", "MEP", "Joinery", "Flooring / False Ceiling", "VM / Signage"],
+      "documentsDelivered": ["DPR", "PO Tracker", "Snag Lists", "Handover Packs", "Cost Sheets"],
+      "theme": {
+        "primary": "#1E3A5F",
+        "surface": "#F2F4F7",
+        "accent": "#2E7D6B",
+        "floorHex": "#D9DEE5",
+        "fixtureStyle": "athletic-fabletics"
+      },
+      "media": {
+        "site_photos": [
+          {
+            "id": "fabletics-photo-1",
+            "url": "",
+            "caption": "[PLACEHOLDER — Personal site photo slot]",
+            "approved_for_public_use": false
+          }
+        ],
+        "drawings": []
+      }
+    }
+  ],
+  "kfcFlagship": {
+    "baselineDelayRiskDays": 35,
+    "actualDeliveryDays": 20,
+    "daysSaved": 15,
+    "structureAgeYears": 30,
+    "rootCause": "Diagnosed slab leakage caused by high QSR kitchen water load on an existing 30-year-old mall structural slab, putting the store launch at risk of a 35-day delay.",
+    "engineeringSolution": "Designed and executed a multi-layer bitumen waterproofing system reinforced with an additional water-coating barrier, resequencing site manpower to complete all works in 20 days.",
+    "costRecovery": "Renegotiated material pricing with multiple vendors mid-project, sourced alternate suppliers, and resequenced labour to close out the waterproofing scope within the approved project budget.",
+    "slabLayers": [
+      {
+        "id": "layer-1-slab",
+        "order": 1,
+        "name": "Existing 30-Year-Old Mall Structural Slab",
+        "thicknessMm": "Base RCC Slab",
+        "colorHex": "#6B7280",
+        "materialNote": "Aged concrete substrate showing seepage pathways under QSR kitchen wet load.",
+        "engineeringRole": "Structural assessment & surface preparation informed by structural analysis training."
+      },
+      {
+        "id": "layer-2-primer",
+        "order": 2,
+        "name": "Surface Prep & Bituminous Primer Coat",
+        "thicknessMm": "Bonding Layer",
+        "colorHex": "#374151",
+        "materialNote": "Cleaned, patched substrate sealed to achieve high adhesion before membrane torching.",
+        "engineeringRole": "Eliminates substrate porosity and anchors the primary waterproofing membrane."
+      },
+      {
+        "id": "layer-3-bitumen",
+        "order": 3,
+        "name": "Multi-Layer Bitumen Waterproofing Membrane",
+        "thicknessMm": "Primary Barrier",
+        "colorHex": "#18181B",
+        "materialNote": "Overlapped multi-layer bituminous waterproofing across wet QSR zones and wall upturns.",
+        "engineeringRole": "Core hydrostatic barrier arresting water migration through the 30-year-old slab."
+      },
+      {
+        "id": "layer-4-watercoat",
+        "order": 4,
+        "name": "Additional Protective Water-Coating Layer",
+        "thicknessMm": "Secondary Seal",
+        "colorHex": "#0E7490",
+        "materialNote": "Continuous secondary liquid-applied water-coating barrier over bitumen seams.",
+        "engineeringRole": "Redundant wet-load defence ensuring zero leakage during ponding test and QSR operation."
+      },
+      {
+        "id": "layer-5-screed",
+        "order": 5,
+        "name": "Protection Screed & QSR Commercial Floor Finish",
+        "thicknessMm": "Wearing Surface",
+        "colorHex": "#B85D2A",
+        "materialNote": "Sloped screed to floor drains topped with commercial anti-skid QSR tiling.",
+        "engineeringRole": "Protects waterproofing assembly from kitchen traffic and channels washdown water cleanly."
+      }
+    ]
+  },
+  "experienceAnchors": [
+    {
+      "id": "sparrow-shopfit",
+      "zoneId": "exp-sparrow",
+      "company": "Sparrow Shopfit",
+      "role": "Project Engineer",
+      "period": "Jan 2026 – Present",
+      "location": "Pan India",
+      "highlights": [
+        "Manage end-to-end retail fit-out projects from programme planning and resource scheduling through client handover with zero slippage on committed launch dates.",
+        "Act as primary on-site client interface maintaining daily programme communication and enforcing brand-standard quality checks across all construction phases.",
+        "Supervise and coordinate 25–50 on-site workers and subcontractors across civil, MEP, joinery/shopfitting, flooring/false ceiling, and VM/signage.",
+        "Produce and maintain full project documentation suite: DPR, PO tracker, developer snag lists, cost sheets, and formal handover packs."
+      ],
+      "keyBrands": ["Reliance", "Pizza Hut", "KFC", "Mr.DIY", "OWND (ABFRL)", "Zudio", "V-Mart", "Fabletics (RBL)"],
+      "cities": ["Bangalore", "Mangalore", "Gulbarga", "Raipur", "Perumbavoor", "Kangarappady", "Aluva", "Kakinada", "Cuttack", "Jalandhar", "Mumbai"],
+      "accentHex": "#1E3A5F"
+    },
+    {
+      "id": "bk-designs",
+      "zoneId": "exp-bkdesigns",
+      "company": "B.K. Designs",
+      "role": "Project Engineer",
+      "period": "Jan 2025 – Dec 2025",
+      "location": "Pan India (Karnataka, Kerala, Andhra Pradesh)",
+      "highlights": [
+        "Delivered end-to-end B2B retail fit-out execution for Reliance, Pizza Hut, KFC, and Mr.DIY across 6,000–9,000 sqft stores under aggressive launch timelines.",
+        "Programme recovery: Saved 15 days on a business-critical KFC opening at risk of 35-day delay by diagnosing slab leakage on a 30-year-old mall and delivering multi-layer bitumen waterproofing with water-coating in 20 days.",
+        "Cost recovery: Renegotiated material pricing with multiple vendors mid-project, sourcing alternate suppliers and resequencing manpower to stay within approved budget.",
+        "Served as single on-site technical authority across civil, MEP, joinery, flooring/tiling/false ceiling, and VM/signage, managing 25–50 workers and local material procurement."
+      ],
+      "keyBrands": ["Reliance", "Pizza Hut", "KFC", "Mr.DIY"],
+      "cities": ["Karnataka", "Kerala", "Andhra Pradesh"],
+      "accentHex": "#B85D2A"
+    }
+  ],
+  "academy": {
+    "education": [
+      {
+        "id": "btech-civil",
+        "degree": "B.Tech in Civil Engineering",
+        "institution": "Annamacharya Institute of Technology and Sciences (AITS)",
+        "location": "Rajampet, AP",
+        "period": "2022 – 2025 (Oct 2022 – Jan 2025)",
+        "score": "CGPA 7.25"
+      },
+      {
+        "id": "diploma-civil",
+        "degree": "Diploma in Civil Engineering",
+        "institution": "M.B.T.S Government Polytechnic",
+        "location": "Nallapadu, AP",
+        "period": "2019 – 2022 (Jun 2019 – Aug 2022)",
+        "score": "69.5%"
+      },
+      {
+        "id": "ssc",
+        "degree": "Secondary School Certificate (SSC)",
+        "institution": "Srisudha High School",
+        "location": "Dhone, AP",
+        "period": "Jul 2018 – Mar 2019",
+        "score": "CGPA 9.5"
+      }
+    ],
+    "projectsAndInternships": [
+      {
+        "id": "btech-structural",
+        "title": "Structural Analysis of Institutional Building (B.Tech Final-Year Project)",
+        "organization": "AITS Rajampet",
+        "period": "Nov 2024 – Apr 2025",
+        "tools": ["Autodesk Revit", "Autodesk Robot Structural Analysis", "AutoCAD"],
+        "summary": "Modelled an institutional building in Revit and performed full structural analysis across dead, live, and wind load cases, benchmarking outputs against code standards and coordinating AutoCAD-to-Revit model exports."
+      },
+      {
+        "id": "skill-dzire-intern",
+        "title": "Intern — Structural Analysis & Design",
+        "organization": "Skill Dzire (Remote)",
+        "period": "Oct 2024 – Mar 2025",
+        "tools": ["STAAD.Pro", "Autodesk Revit", "AutoCAD"],
+        "summary": "Performed RCC and steel building modelling and structural analysis under dead, live, wind, and seismic loads; interpreted bending moments, shear forces, and deflections—skills directly applied during the KFC slab leakage diagnosis."
+      }
+    ],
+    "certifications": [
+      {
+        "id": "edx-sustainable",
+        "title": "Sustainable Construction Management",
+        "issuer": "edX",
+        "type": "Certificate"
+      },
+      {
+        "id": "edx-cm-pro",
+        "title": "Construction Management Professional Certificate",
+        "issuer": "edX",
+        "type": "Certificate"
+      },
+      {
+        "id": "edx-field-ops",
+        "title": "Field Operations and Administrative Tools in Construction Management",
+        "issuer": "edX",
+        "type": "Certificate"
+      },
+      {
+        "id": "nptel-materials",
+        "title": "Basic Construction Materials",
+        "issuer": "NPTEL",
+        "type": "Certificate"
+      },
+      {
+        "id": "asce-member",
+        "title": "Member, American Society of Civil Engineers (M.ASCE)",
+        "issuer": "ASCE",
+        "type": "Membership"
+      }
+    ],
+    "software": ["MS Office / Excel", "AutoCAD", "STAAD.Pro", "Revit"]
+  },
+  "community": [
+    {
+      "id": "ecell-iitb",
+      "role": "Campus Executive",
+      "organization": "E-Cell, IIT Bombay",
+      "location": "Remote",
+      "period": "Jul 2023 – Feb 2024",
+      "highlights": [
+        "Executed campus-level entrepreneurship programmes and events, coordinating schedules, stakeholders, and communication channels.",
+        "Collaborated with student entrepreneurs and industry experts to co-develop structured events and multi-audience social media outreach."
+      ]
+    },
+    {
+      "id": "aabhaya-lead",
+      "role": "Aabhaya Project Lead",
+      "organization": "We Are With You Charitable Trust",
+      "location": "Kadapa, India",
+      "period": "Dec 2023 – Dec 2024",
+      "highlights": [
+        "Planned and led weekly community programmes across old age homes and orphanages, coordinating volunteer schedules, resources, and delivery.",
+        "Designed and managed two structured programmes (Celebration Sharing and Weekend Support) from concept to execution."
+      ]
+    },
+    {
+      "id": "wawy-video-editor",
+      "role": "Video Editor",
+      "organization": "We Are With You Charitable Trust",
+      "location": "Kadapa, India",
+      "period": "Dec 2022 – Dec 2023",
+      "highlights": [
+        "Produced polished video content from raw materials integrating audio and effects—reinforcing attention to detail and quality standards applied to site finish and snag management."
+      ]
+    }
+  ]
+}

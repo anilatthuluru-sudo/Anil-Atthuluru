@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #eae5dc;
+    color: #181715;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tech {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Clean custom architectural scrollbars inside drawers and modals */
+.arch-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.arch-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.arch-scroll::-webkit-scrollbar-thumb {
+  background: rgba(24, 23, 21, 0.18);
+  border-radius: 3px;
+}
+
+.arch-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(24, 23, 21, 0.32);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  html, body, #root {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+}

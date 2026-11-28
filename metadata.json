@@ -1,0 +1,6 @@
+{
+  "name": "Atthuluru Galleria — 3D Retail Fit-Out Portfolio",
+  "description": "Interactive 3D commercial shopping gallery portfolio and real-time synchronized resume for a Retail Fit-Out Projects Manager, featuring virtual store tours, architectural metrics, and custom 3D rendering overlays.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

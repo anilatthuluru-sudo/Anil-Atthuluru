@@ -1,0 +1,342 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny all reads and writes by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // =========================================================================
+    // Global Hardened Primitives
+    // =========================================================================
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOwner(uid) {
+      return isVerified() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'anilatthuluru@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function validStr(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function portfolioExists(portfolioId) {
+      return isValidId(portfolioId) &&
+        exists(/databases/$(database)/documents/portfolios/$(portfolioId));
+    }
+
+    // =========================================================================
+    // Entity Validation Blueprints (Synchronized with firebase-blueprint.json)
+    // =========================================================================
+    function isValidPortfolioProfile(data) {
+      return data.keys().hasAll([
+          'mallName', 'managerName', 'title', 'locationRegion', 'bio',
+          'yearsExperience', 'onTimeDeliveryRate', 'budgetAccuracyRate',
+          'availabilityStatus', 'linkedinHandle', 'portfolioUrl', 'skills',
+          'isPublished', 'ownerId', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'mallName', 'managerName', 'title', 'locationRegion', 'bio',
+          'yearsExperience', 'onTimeDeliveryRate', 'budgetAccuracyRate',
+          'availabilityStatus', 'linkedinHandle', 'portfolioUrl', 'skills',
+          'isPublished', 'ownerId', 'updatedAt'
+        ]) &&
+        validStr(data.mallName, 2, 80) &&
+        validStr(data.managerName, 2, 80) &&
+        validStr(data.title, 2, 100) &&
+        validStr(data.locationRegion, 2, 80) &&
+        validStr(data.bio, 10, 600) &&
+        data.yearsExperience is number && data.yearsExperience >= 0 && data.yearsExperience <= 60 &&
+        data.onTimeDeliveryRate is number && data.onTimeDeliveryRate >= 0 && data.onTimeDeliveryRate <= 100 &&
+        data.budgetAccuracyRate is number && data.budgetAccuracyRate >= 0 && data.budgetAccuracyRate <= 100 &&
+        validStr(data.availabilityStatus, 2, 60) &&
+        validStr(data.linkedinHandle, 2, 120) &&
+        validStr(data.portfolioUrl, 2, 160) &&
+        data.skills is list && data.skills.size() <= 24 &&
+        (data.skills.size() == 0 || data.skills[0] is map) &&
+        data.isPublished is bool &&
+        isValidId(data.ownerId) && data.ownerId == request.auth.uid &&
+        data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    function isValidStoreProject(data) {
+      return data.keys().hasAll([
+          'portfolioId', 'baySlot', 'storeName', 'brandCategory', 'mallLocation',
+          'areaSqm', 'durationWeeks', 'capexUsdMillions', 'ceilingHeightM',
+          'lightingDensityWm2', 'scheduleVarianceDays', 'sustainabilityRating',
+          'completionYear', 'accentHex', 'facadeStyle', 'scopeSummary',
+          'mepSpecs', 'millworkSpecs', 'renderImageUrl', 'isPublished',
+          'ownerId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'portfolioId', 'baySlot', 'storeName', 'brandCategory', 'mallLocation',
+          'areaSqm', 'durationWeeks', 'capexUsdMillions', 'ceilingHeightM',
+          'lightingDensityWm2', 'scheduleVarianceDays', 'sustainabilityRating',
+          'completionYear', 'accentHex', 'facadeStyle', 'scopeSummary',
+          'mepSpecs', 'millworkSpecs', 'renderImageUrl', 'isPublished',
+          'ownerId', 'createdAt', 'updatedAt'
+        ]) &&
+        validStr(data.portfolioId, 1, 64) && data.portfolioId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.baySlot in ['bay-1', 'bay-2', 'bay-3', 'bay-4', 'bay-5', 'bay-6'] &&
+        validStr(data.storeName, 2, 80) &&
+        validStr(data.brandCategory, 2, 60) &&
+        validStr(data.mallLocation, 2, 100) &&
+        data.areaSqm is number && data.areaSqm >= 10 && data.areaSqm <= 50000 &&
+        data.durationWeeks is number && data.durationWeeks >= 1 && data.durationWeeks <= 260 &&
+        data.capexUsdMillions is number && data.capexUsdMillions >= 0.05 && data.capexUsdMillions <= 200 &&
+        data.ceilingHeightM is number && data.ceilingHeightM >= 2.2 && data.ceilingHeightM <= 20 &&
+        data.lightingDensityWm2 is number && data.lightingDensityWm2 >= 1 && data.lightingDensityWm2 <= 100 &&
+        data.scheduleVarianceDays is number && data.scheduleVarianceDays >= -180 && data.scheduleVarianceDays <= 180 &&
+        validStr(data.sustainabilityRating, 2, 40) &&
+        data.completionYear is number && data.completionYear >= 1995 && data.completionYear <= 2035 &&
+        validStr(data.accentHex, 7, 7) && data.accentHex.matches('^#[0-9a-fA-F]{6}$') &&
+        data.facadeStyle in ['travertine-fluted', 'limestone-arch', 'basalt-oak', 'steel-onyx', 'walnut-acoustic', 'marble-bronze'] &&
+        validStr(data.scopeSummary, 10, 500) &&
+        validStr(data.mepSpecs, 4, 320) &&
+        validStr(data.millworkSpecs, 4, 320) &&
+        data.renderImageUrl is string && data.renderImageUrl.size() <= 250 &&
+        data.isPublished is bool &&
+        isValidId(data.ownerId) && data.ownerId == request.auth.uid &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    function isValidCertification(data) {
+      return data.keys().hasAll([
+          'portfolioId', 'code', 'title', 'issuer', 'credentialId',
+          'issueYear', 'status', 'isPublished', 'ownerId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'portfolioId', 'code', 'title', 'issuer', 'credentialId',
+          'issueYear', 'status', 'isPublished', 'ownerId', 'createdAt', 'updatedAt'
+        ]) &&
+        validStr(data.portfolioId, 1, 64) && data.portfolioId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        validStr(data.code, 2, 24) &&
+        validStr(data.title, 3, 120) &&
+        validStr(data.issuer, 2, 100) &&
+        validStr(data.credentialId, 2, 60) &&
+        data.issueYear is number && data.issueYear >= 1990 && data.issueYear <= 2035 &&
+        data.status in ['Active', 'Renewed', 'In Progress'] &&
+        data.isPublished is bool &&
+        isValidId(data.ownerId) && data.ownerId == request.auth.uid &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    function isValidCareerMilestone(data) {
+      return data.keys().hasAll([
+          'portfolioId', 'role', 'organization', 'period', 'location',
+          'portfolioManagedUsd', 'highlight', 'sortOrder', 'isPublished',
+          'ownerId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'portfolioId', 'role', 'organization', 'period', 'location',
+          'portfolioManagedUsd', 'highlight', 'sortOrder', 'isPublished',
+          'ownerId', 'createdAt', 'updatedAt'
+        ]) &&
+        validStr(data.portfolioId, 1, 64) && data.portfolioId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        validStr(data.role, 2, 100) &&
+        validStr(data.organization, 2, 100) &&
+        validStr(data.period, 4, 40) &&
+        validStr(data.location, 2, 80) &&
+        validStr(data.portfolioManagedUsd, 2, 40) &&
+        validStr(data.highlight, 10, 320) &&
+        data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 100 &&
+        data.isPublished is bool &&
+        isValidId(data.ownerId) && data.ownerId == request.auth.uid &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    function isValidInquiry(data) {
+      return data.keys().hasAll([
+          'portfolioId', 'senderUid', 'senderName', 'organization',
+          'projectType', 'message', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'portfolioId', 'senderUid', 'senderName', 'organization',
+          'projectType', 'message', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        validStr(data.portfolioId, 1, 64) && data.portfolioId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        isValidId(data.senderUid) &&
+        validStr(data.senderName, 2, 80) &&
+        validStr(data.organization, 2, 100) &&
+        validStr(data.projectType, 2, 60) &&
+        validStr(data.message, 10, 800) &&
+        data.status in ['new', 'reviewed', 'archived'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    function isValidPrivateContact(data, userId) {
+      return data.keys().hasAll(['ownerId', 'directEmail', 'directPhone', 'officeAddress', 'updatedAt']) &&
+        data.keys().hasOnly(['ownerId', 'directEmail', 'directPhone', 'officeAddress', 'updatedAt']) &&
+        isValidId(data.ownerId) && data.ownerId == userId &&
+        validStr(data.directEmail, 5, 120) &&
+        validStr(data.directPhone, 5, 40) &&
+        validStr(data.officeAddress, 5, 160) &&
+        data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    // =========================================================================
+    // Collection Match Blocks
+    // =========================================================================
+    match /portfolios/{portfolioId} {
+      allow get: if isValidId(portfolioId) && (resource == null || existing().isPublished == true || isAdmin());
+      allow list: if resource.data.isPublished == true || isAdmin();
+      allow create: if isAdmin() && isValidId(portfolioId) && isValidPortfolioProfile(incoming());
+      allow update: if isValidId(portfolioId) && isValidPortfolioProfile(incoming()) && (
+        isAdmin() &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'mallName', 'managerName', 'title', 'locationRegion', 'bio',
+          'yearsExperience', 'onTimeDeliveryRate', 'budgetAccuracyRate',
+          'availabilityStatus', 'linkedinHandle', 'portfolioUrl', 'skills',
+          'isPublished', 'updatedAt'
+        ])
+      );
+      allow delete: if isAdmin() && isValidId(portfolioId);
+    }
+
+    match /storeProjects/{projectId} {
+      allow get: if isValidId(projectId) && (resource == null || existing().isPublished == true || isAdmin());
+      allow list: if resource.data.isPublished == true || isAdmin();
+      allow create: if isAdmin() &&
+        isValidId(projectId) &&
+        isValidStoreProject(incoming()) &&
+        incoming().createdAt == request.time &&
+        portfolioExists(incoming().portfolioId);
+      allow update: if isValidId(projectId) && isValidStoreProject(incoming()) && (
+        isAdmin() &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().portfolioId == existing().portfolioId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'baySlot', 'storeName', 'brandCategory', 'mallLocation',
+          'areaSqm', 'durationWeeks', 'capexUsdMillions', 'ceilingHeightM',
+          'lightingDensityWm2', 'scheduleVarianceDays', 'sustainabilityRating',
+          'completionYear', 'accentHex', 'facadeStyle', 'scopeSummary',
+          'mepSpecs', 'millworkSpecs', 'renderImageUrl', 'isPublished', 'updatedAt'
+        ])
+      );
+      allow delete: if isAdmin() && isValidId(projectId);
+    }
+
+    match /certifications/{certId} {
+      allow get: if isValidId(certId) && (resource == null || existing().isPublished == true || isAdmin());
+      allow list: if resource.data.isPublished == true || isAdmin();
+      allow create: if isAdmin() &&
+        isValidId(certId) &&
+        isValidCertification(incoming()) &&
+        incoming().createdAt == request.time &&
+        portfolioExists(incoming().portfolioId);
+      allow update: if isValidId(certId) && isValidCertification(incoming()) && (
+        isAdmin() &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().portfolioId == existing().portfolioId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'code', 'title', 'issuer', 'credentialId', 'issueYear',
+          'status', 'isPublished', 'updatedAt'
+        ])
+      );
+      allow delete: if isAdmin() && isValidId(certId);
+    }
+
+    match /careerMilestones/{milestoneId} {
+      allow get: if isValidId(milestoneId) && (resource == null || existing().isPublished == true || isAdmin());
+      allow list: if resource.data.isPublished == true || isAdmin();
+      allow create: if isAdmin() &&
+        isValidId(milestoneId) &&
+        isValidCareerMilestone(incoming()) &&
+        incoming().createdAt == request.time &&
+        portfolioExists(incoming().portfolioId);
+      allow update: if isValidId(milestoneId) && isValidCareerMilestone(incoming()) && (
+        isAdmin() &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().portfolioId == existing().portfolioId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'role', 'organization', 'period', 'location',
+          'portfolioManagedUsd', 'highlight', 'sortOrder', 'isPublished', 'updatedAt'
+        ])
+      );
+      allow delete: if isAdmin() && isValidId(milestoneId);
+    }
+
+    match /inquiries/{inquiryId} {
+      allow get: if isValidId(inquiryId) && (isAdmin() || (isVerified() && existing().senderUid == request.auth.uid));
+      allow list: if isAdmin() || (isVerified() && resource.data.senderUid == request.auth.uid);
+      allow create: if isVerified() &&
+        isValidId(inquiryId) &&
+        isValidInquiry(incoming()) &&
+        incoming().senderUid == request.auth.uid &&
+        incoming().status == 'new' &&
+        incoming().createdAt == request.time &&
+        portfolioExists(incoming().portfolioId);
+      allow update: if isValidId(inquiryId) && isValidInquiry(incoming()) && (
+        (
+          isAdmin() &&
+          incoming().senderUid == existing().senderUid &&
+          incoming().portfolioId == existing().portfolioId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+        ) || (
+          isVerified() &&
+          existing().senderUid == request.auth.uid &&
+          existing().status != 'archived' &&
+          incoming().senderUid == existing().senderUid &&
+          incoming().portfolioId == existing().portfolioId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().status == existing().status &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['message', 'updatedAt'])
+        )
+      );
+      allow delete: if isAdmin() && isValidId(inquiryId);
+    }
+
+    match /portfolioPrivate/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId) && (isOwner(userId) || isAdmin()) && isValidPrivateContact(incoming(), userId);
+      allow update: if isValidId(userId) && isValidPrivateContact(incoming(), userId) && (
+        (isOwner(userId) || isAdmin()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['directEmail', 'directPhone', 'officeAddress', 'updatedAt'])
+      );
+      allow delete: if isValidId(userId) && (isOwner(userId) || isAdmin());
+    }
+
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+  }
+}
